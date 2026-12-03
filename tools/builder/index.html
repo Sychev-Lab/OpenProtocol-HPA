@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPH Builder</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="standalone-title">
+    <p class="eyebrow">Open-HPA</p>
+    <h1><span data-i18n="title">Editor de manifests</span></h1>
+  </header>
+
+  <main>
+    <div class="document-toolbar">
+      <div class="toolbar">
+        <button id="new" type="button" data-i18n="new">Nuevo</button>
+        <input id="import" class="visually-hidden" type="file" accept=".json,application/json">
+        <label class="button" for="import" data-i18n="importJson">Importar JSON</label>
+        <select id="example" aria-label="Cargar ejemplo" data-i18n-label="loadExample">
+          <option value="" data-i18n="loadExample">Cargar ejemplo…</option>
+          <option value="thermalshield">ThermalShield</option>
+          <option value="hatblat">hatBlat</option>
+          <option value="lcd">Universal LCD</option>
+        </select>
+      </div>
+      <a class="button schema-link" href="/api/schema" download="manifest.schema.json"><span data-i18n="downloadSchema">Descargar esquema</span> <span class="schema-arrow" aria-hidden="true">↓</span></a>
+    </div>
+
+    <section class="workspace" aria-labelledby="editor-heading">
+      <div class="section-head">
+        <h2 id="editor-heading" data-i18n="editor">Editor</h2>
+        <div class="mode-switch">
+          <button id="form-mode" type="button" aria-pressed="true" data-i18n="form">Formulario</button>
+          <button id="json-mode" type="button" aria-pressed="false">JSON</button>
+        </div>
+      </div>
+      <div id="form">
+        <label class="field-label" for="section" data-i18n="section">Sección del manifest</label>
+        <select id="section"></select>
+        <div id="fields"></div>
+      </div>
+      <label class="field-label" for="source" id="source-label" data-i18n="manifestJson" hidden>JSON del manifest</label>
+      <textarea id="source" rows="26" spellcheck="false" hidden></textarea>
+      <section class="validation" aria-labelledby="validation-heading">
+        <div class="section-head">
+          <h2 id="validation-heading" data-i18n="validator">Comprobador</h2>
+          <button class="primary" id="validate" type="button" data-i18n="validate">Validar</button>
+        </div>
+        <p id="status" role="status" data-i18n="start">Carga un ejemplo o empieza un manifest nuevo.</p>
+        <pre id="diagnostics" hidden></pre>
+        <div class="toolbar">
+          <button id="download" type="button" data-i18n="download" data-filename="manifest.json" disabled>Descargar manifest.json</button>
+          <button id="compact" type="button" data-i18n="download" data-filename="manifest.min.json" disabled>Descargar manifest.min.json</button>
+        </div>
+      </section>
+    </section>
+
+    <aside aria-labelledby="preview-heading">
+      <h2 id="preview-heading" data-i18n="preview">Vista previa móvil</h2>
+      <p class="preview-description muted" data-i18n="previewHelp">Simulación local de ajustes y acciones.</p>
+      <div class="phone">
+        <div id="preview" class="phone-screen"></div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

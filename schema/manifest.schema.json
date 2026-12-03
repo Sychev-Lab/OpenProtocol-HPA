@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sychev-Lab/OpenProtocol-HPA/schema/manifest.schema.json",
+  "title": "OpenProtocol-HPA manifest v1",
+  "type": "object",
+  "required": [
+    "oph",
+    "id",
+    "rev",
+    "name",
+    "category"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "text": {
+      "oneOf": [
+        {
+          "type": "string",
+          "maxLength": 120
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "minProperties": 1
+        }
+      ]
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,32}$"
+    },
+    "cmd": {
+      "type": "object",
+      "required": [
+        "cmd"
+      ],
+      "properties": {
+        "cmd": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "args": {
+          "type": "object",
+          "propertyNames": {
+            "not": {
+              "const": "cmd"
+            }
+          }
+        }
+      }
+    },
+    "number": {
+      "type": "number"
+    }
+  },
+  "properties": {
+    "oph": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{2,48}$"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "vendor": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "category": {
+      "enum": [
+        "fcu",
+        "accessory",
+        "remote"
+      ]
+    },
+    "fw": {
+      "type": "string",
+      "maxLength": 32
+    },
+    "langs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}(-[A-Za-z]+)?$"
+      },
+      "minItems": 1
+    },
+    "icon": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "const": "/oph/icon.png"
+        },
+        "px": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 128
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "transports": {
+      "type": "object",
+      "properties": {
+        "ble": {
+          "type": "object"
+        },
+        "wifi": {
+          "type": "object",
+          "properties": {
+            "host": {
+              "type": "string"
+            },
+            "mdns": {
+              "type": "string"
+            },
+            "ssidPrefix": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "required": [
+        "cmd"
+      ],
+      "properties": {
+        "cmd": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object"
+        },
+        "ok": {
+          "type": "string"
+        },
+        "readOnly": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "object",
+      "required": [
+        "fields"
+      ],
+      "properties": {
+        "cmd": {
+          "type": "string"
+        },
+        "reply": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 96,
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "type"
+            ],
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/key"
+              },
+              "type": {
+                "enum": [
+                  "bool",
+                  "int",
+                  "float",
+                  "string",
+                  "enum",
+                  "enumKey"
+                ]
+              },
+              "enum": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string",
+                "maxLength": 12
+              },
+              "role": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "label": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "enums": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 32,
+        "items": {
+          "type": "object",
+          "required": [
+            "v"
+          ],
+          "properties": {
+            "v": {
+              "type": "integer"
+            },
+            "k": {
+              "type": "string"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "icon": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "group",
+          "type",
+          "label",
+          "status",
+          "cmd"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "group": {
+            "$ref": "#/$defs/key"
+          },
+          "type": {
+            "enum": [
+              "bool",
+              "enum",
+              "enumKey",
+              "int",
+              "float",
+              "string"
+            ]
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "status": {
+            "$ref": "#/$defs/key"
+          },
+          "cmd": {
+            "$ref": "#/$defs/cmd"
+          },
+          "enum": {
+            "type": "string"
+          },
+          "min": {
+            "$ref": "#/$defs/number"
+          },
+          "max": {
+            "$ref": "#/$defs/number"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "maxLength": 12
+          },
+          "scope": {
+            "enum": [
+              "global",
+              "profile"
+            ]
+          },
+          "allowZero": {
+            "type": "boolean"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "int",
+                    "float"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "min",
+                "max"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "enum",
+                    "enumKey"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "enum"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "actions": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "cmd"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "cmd": {
+            "$ref": "#/$defs/cmd"
+          },
+          "danger": {
+            "enum": [
+              "none",
+              "caution",
+              "liveFire",
+              "destructive"
+            ]
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "params": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type"
+              ],
+              "properties": {
+                "name": {
+                  "$ref": "#/$defs/key"
+                },
+                "type": {
+                  "enum": [
+                    "bool",
+                    "enum",
+                    "enumKey",
+                    "int",
+                    "float",
+                    "string"
+                  ]
+                },
+                "min": {
+                  "$ref": "#/$defs/number"
+                },
+                "max": {
+                  "$ref": "#/$defs/number"
+                },
+                "enum": {
+                  "type": "string"
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "int",
+                          "float"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "min",
+                      "max"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "enum",
+                          "enumKey"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "enum"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "requires": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^status\\.[A-Za-z0-9_.-]+$"
+            },
+            "additionalProperties": {
+              "type": [
+                "number",
+                "boolean",
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

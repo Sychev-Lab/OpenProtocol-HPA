@@ -1,0 +1,1794 @@
+{
+  "oph": 1,
+  "id": "open-hpa-v3-hatblat",
+  "rev": 10,
+  "name": "Open-HPA V3 hatBlat",
+  "vendor": "Sychev-Lab",
+  "category": "fcu",
+  "fw": "3.0.0",
+  "langs": [
+    "es",
+    "en"
+  ],
+  "icon": {
+    "path": "/oph/icon.png",
+    "px": 96,
+    "sha256": "0c93fc6bd454c1f07a468fb609ac7f685ca0c5dfd75c6da95197bd8a5a561685"
+  },
+  "transports": {
+    "ble": {
+      "service": "6e400001-b5a3-f393-e0a9-e50e24dcca9e",
+      "command": "6e400003-b5a3-f393-e0a9-e50e24dcca9e",
+      "response": "6e400004-b5a3-f393-e0a9-e50e24dcca9e",
+      "events": "6e400005-b5a3-f393-e0a9-e50e24dcca9e",
+      "mtu": 185
+    },
+    "wifi": {
+      "ssidPrefix": "~ Open-HPA",
+      "host": "192.168.1.1",
+      "mdns": "open-hpa.local"
+    }
+  },
+  "auth": {
+    "cmd": "auth",
+    "args": {
+      "pass": "$password"
+    },
+    "ok": "authOk",
+    "readOnly": [
+      "auth",
+      "diagnose",
+      "getConfig",
+      "oph.get",
+      "oph.info",
+      "pinKeep",
+      "ping",
+      "pins",
+      "status",
+      "tuneTables"
+    ]
+  },
+  "status": {
+    "cmd": "status",
+    "reply": "s",
+    "fields": [
+      {
+        "key": "api",
+        "type": "int",
+        "label": {
+          "es": "API",
+          "en": "API"
+        }
+      },
+      {
+        "key": "brd",
+        "type": "string",
+        "role": "board",
+        "label": {
+          "es": "Placa",
+          "en": "Board"
+        }
+      },
+      {
+        "key": "fw",
+        "type": "string",
+        "role": "firmware",
+        "label": {
+          "es": "Firmware",
+          "en": "Firmware"
+        }
+      },
+      {
+        "key": "prof",
+        "type": "int",
+        "role": "profile",
+        "label": {
+          "es": "Perfil",
+          "en": "Profile"
+        }
+      },
+      {
+        "key": "fm",
+        "type": "enum",
+        "enum": "fireMode",
+        "role": "fireMode",
+        "label": {
+          "es": "Modo efectivo",
+          "en": "Effective mode"
+        }
+      },
+      {
+        "key": "fmN",
+        "type": "string",
+        "label": {
+          "es": "Nombre modo",
+          "en": "Mode name"
+        }
+      },
+      {
+        "key": "trg",
+        "type": "bool",
+        "label": {
+          "es": "Gatillo",
+          "en": "Trigger"
+        }
+      },
+      {
+        "key": "sel",
+        "type": "bool",
+        "label": {
+          "es": "Selector accionado",
+          "en": "Selector actuated"
+        }
+      },
+      {
+        "key": "pre",
+        "type": "bool",
+        "label": {
+          "es": "Pre-cock",
+          "en": "Pre-cocked"
+        }
+      },
+      {
+        "key": "blt",
+        "type": "bool",
+        "label": {
+          "es": "Bolt bloqueado",
+          "en": "Bolt locked"
+        }
+      },
+      {
+        "key": "mag",
+        "type": "bool",
+        "label": {
+          "es": "Cargador",
+          "en": "Magazine"
+        }
+      },
+      {
+        "key": "sim",
+        "type": "int",
+        "label": {
+          "es": "Sim mag restante",
+          "en": "Sim mag left"
+        }
+      },
+      {
+        "key": "shots",
+        "type": "int",
+        "role": "shots",
+        "label": {
+          "es": "Disparos",
+          "en": "Shots"
+        }
+      },
+      {
+        "key": "bat",
+        "type": "int",
+        "unit": "mV",
+        "role": "batteryMv",
+        "label": {
+          "es": "Batería",
+          "en": "Battery"
+        }
+      },
+      {
+        "key": "batL",
+        "type": "bool",
+        "label": {
+          "es": "Batería baja",
+          "en": "Battery low"
+        }
+      },
+      {
+        "key": "batC",
+        "type": "bool",
+        "label": {
+          "es": "Batería crítica",
+          "en": "Battery critical"
+        }
+      },
+      {
+        "key": "dtc",
+        "type": "enum",
+        "enum": "dtc",
+        "role": "dtc",
+        "label": {
+          "es": "DTC",
+          "en": "DTC"
+        }
+      },
+      {
+        "key": "up",
+        "type": "int",
+        "unit": "s",
+        "label": {
+          "es": "Encendido",
+          "en": "Uptime"
+        }
+      },
+      {
+        "key": "ota",
+        "type": "bool",
+        "label": {
+          "es": "OTA activa",
+          "en": "OTA active"
+        }
+      },
+      {
+        "key": "blk",
+        "type": "enumKey",
+        "enum": "blockReason",
+        "role": "blockReason",
+        "label": {
+          "es": "Bloqueo",
+          "en": "Blocked"
+        }
+      },
+      {
+        "key": "sec",
+        "type": "int",
+        "label": {
+          "es": "Anulaciones",
+          "en": "Overrides"
+        }
+      },
+      {
+        "key": "secL",
+        "type": "int",
+        "unit": "ms",
+        "label": {
+          "es": "Anulaciones restantes",
+          "en": "Overrides left"
+        }
+      },
+      {
+        "key": "tun",
+        "type": "bool",
+        "label": {
+          "es": "Tuneo activo",
+          "en": "Tuning active"
+        }
+      },
+      {
+        "key": "tunL",
+        "type": "string"
+      },
+      {
+        "key": "tunS",
+        "type": "int"
+      },
+      {
+        "key": "tunN",
+        "type": "int"
+      },
+      {
+        "key": "wifi",
+        "type": "string",
+        "label": {
+          "es": "SSID",
+          "en": "SSID"
+        }
+      },
+      {
+        "key": "wifiSec",
+        "type": "bool",
+        "label": {
+          "es": "WiFi con contraseña",
+          "en": "WiFi secured"
+        }
+      }
+    ]
+  },
+  "enums": {
+    "fireMode": [
+      {
+        "v": 0,
+        "k": "SAFE",
+        "label": {
+          "es": "Seguro",
+          "en": "Safe"
+        }
+      },
+      {
+        "v": 1,
+        "k": "SEMI",
+        "label": {
+          "es": "Semi",
+          "en": "Semi"
+        }
+      },
+      {
+        "v": 2,
+        "k": "AUTO",
+        "label": {
+          "es": "Auto",
+          "en": "Auto"
+        }
+      },
+      {
+        "v": 3,
+        "k": "BURST-3",
+        "label": {
+          "es": "Ráfaga 3",
+          "en": "Burst 3"
+        }
+      },
+      {
+        "v": 4,
+        "k": "BURST-5",
+        "label": {
+          "es": "Ráfaga 5",
+          "en": "Burst 5"
+        }
+      },
+      {
+        "v": 5,
+        "k": "BURST-2",
+        "label": {
+          "es": "Ráfaga 2",
+          "en": "Burst 2"
+        }
+      }
+    ],
+    "preCockMode": [
+      {
+        "v": 0,
+        "k": "OFF",
+        "label": {
+          "es": "Off",
+          "en": "Off"
+        }
+      },
+      {
+        "v": 1,
+        "k": "AUTO",
+        "label": {
+          "es": "Auto",
+          "en": "Auto"
+        }
+      },
+      {
+        "v": 2,
+        "k": "MANUAL",
+        "label": {
+          "es": "Manual",
+          "en": "Manual"
+        }
+      }
+    ],
+    "dwellPreset": [
+      {
+        "v": 0,
+        "k": "CUSTOM",
+        "label": {
+          "es": "Personalizado",
+          "en": "Custom"
+        }
+      },
+      {
+        "v": 1,
+        "k": "INFERNO",
+        "label": {
+          "es": "Inferno · velocidad",
+          "en": "Inferno · speed"
+        }
+      },
+      {
+        "v": 2,
+        "k": "HYDRA",
+        "label": {
+          "es": "Hydra · equilibrado",
+          "en": "Hydra · balanced"
+        }
+      },
+      {
+        "v": 3,
+        "k": "SMP",
+        "label": {
+          "es": "SMP · precisión",
+          "en": "SMP · precision"
+        }
+      },
+      {
+        "v": 4,
+        "k": "REAPER",
+        "label": {
+          "es": "Reaper · eficiencia",
+          "en": "Reaper · efficiency"
+        }
+      },
+      {
+        "v": 5,
+        "k": "ULTRA-LIGHT",
+        "label": {
+          "es": "Ultra ligero",
+          "en": "Ultra light"
+        }
+      },
+      {
+        "v": 6,
+        "k": "LIGHT",
+        "label": {
+          "es": "Ligero",
+          "en": "Light"
+        }
+      },
+      {
+        "v": 7,
+        "k": "MEDIUM",
+        "label": {
+          "es": "Medio",
+          "en": "Medium"
+        }
+      },
+      {
+        "v": 8,
+        "k": "HEAVY",
+        "label": {
+          "es": "Pesado",
+          "en": "Heavy"
+        }
+      },
+      {
+        "v": 9,
+        "k": "ULTRA-HEAVY",
+        "label": {
+          "es": "Ultra pesado",
+          "en": "Ultra heavy"
+        }
+      },
+      {
+        "v": 10,
+        "k": "CHRONO-TUNE",
+        "label": {
+          "es": "Tuneo con crono",
+          "en": "Chrono tune"
+        }
+      }
+    ],
+    "bleMode": [
+      {
+        "v": 0,
+        "k": "off",
+        "label": {
+          "es": "Apagado",
+          "en": "Off"
+        }
+      },
+      {
+        "v": 1,
+        "k": "on",
+        "label": {
+          "es": "Siempre",
+          "en": "Always"
+        }
+      },
+      {
+        "v": 2,
+        "k": "auto",
+        "label": {
+          "es": "Auto (WiFi apagado)",
+          "en": "Auto (WiFi off)"
+        }
+      }
+    ],
+    "bleProfile": [
+      {
+        "v": 0,
+        "k": "all",
+        "label": {
+          "es": "Todo",
+          "en": "All"
+        }
+      },
+      {
+        "v": 1,
+        "k": "shots",
+        "label": {
+          "es": "Disparos",
+          "en": "Shots"
+        }
+      },
+      {
+        "v": 2,
+        "k": "errors",
+        "label": {
+          "es": "Errores",
+          "en": "Errors"
+        }
+      },
+      {
+        "v": 3,
+        "k": "silent",
+        "label": {
+          "es": "Silencioso",
+          "en": "Silent"
+        }
+      },
+      {
+        "v": 4,
+        "k": "custom",
+        "label": {
+          "es": "Custom",
+          "en": "Custom"
+        }
+      }
+    ],
+    "blockReason": [
+      {
+        "v": 0,
+        "k": "",
+        "label": {
+          "es": "Listo",
+          "en": "Ready"
+        }
+      },
+      {
+        "v": 1,
+        "k": "ota",
+        "label": {
+          "es": "Actualización en curso",
+          "en": "Update in progress"
+        }
+      },
+      {
+        "v": 2,
+        "k": "mode_safe",
+        "label": {
+          "es": "Modo SAFE",
+          "en": "SAFE mode"
+        }
+      },
+      {
+        "v": 3,
+        "k": "selector",
+        "label": {
+          "es": "Selector",
+          "en": "Selector"
+        }
+      },
+      {
+        "v": 4,
+        "k": "battery_crit",
+        "label": {
+          "es": "Batería crítica",
+          "en": "Critical battery"
+        }
+      },
+      {
+        "v": 5,
+        "k": "dtc",
+        "label": {
+          "es": "Error de diagnóstico",
+          "en": "Diagnostic error"
+        }
+      },
+      {
+        "v": 6,
+        "k": "bolt",
+        "label": {
+          "es": "Bolt catch",
+          "en": "Bolt catch"
+        }
+      },
+      {
+        "v": 7,
+        "k": "no_mag",
+        "label": {
+          "es": "Sin cargador",
+          "en": "No magazine"
+        }
+      },
+      {
+        "v": 8,
+        "k": "sim_empty",
+        "label": {
+          "es": "Cargador vacío",
+          "en": "Magazine empty"
+        }
+      }
+    ],
+    "dtc": [
+      {
+        "v": 0,
+        "k": "none",
+        "label": {
+          "es": "Sin errores",
+          "en": "No errors"
+        }
+      },
+      {
+        "v": 1,
+        "k": "sol1_short",
+        "label": {
+          "es": "SOL1 en corto",
+          "en": "SOL1 short"
+        }
+      },
+      {
+        "v": 2,
+        "k": "sol2_short",
+        "label": {
+          "es": "SOL2 en corto",
+          "en": "SOL2 short"
+        }
+      },
+      {
+        "v": 3,
+        "k": "sol1_open",
+        "label": {
+          "es": "SOL1 abierto",
+          "en": "SOL1 open"
+        }
+      },
+      {
+        "v": 4,
+        "k": "sol2_open",
+        "label": {
+          "es": "SOL2 abierto",
+          "en": "SOL2 open"
+        }
+      },
+      {
+        "v": 16,
+        "k": "low_battery",
+        "label": {
+          "es": "Batería baja",
+          "en": "Low battery"
+        }
+      },
+      {
+        "v": 17,
+        "k": "crit_battery",
+        "label": {
+          "es": "Batería crítica",
+          "en": "Critical battery"
+        }
+      },
+      {
+        "v": 32,
+        "k": "overtemp",
+        "label": {
+          "es": "Sobretemperatura",
+          "en": "Over temperature"
+        }
+      },
+      {
+        "v": 48,
+        "k": "trigger_stuck",
+        "label": {
+          "es": "Gatillo pegado",
+          "en": "Trigger stuck"
+        }
+      },
+      {
+        "v": 64,
+        "k": "mag_fail",
+        "label": {
+          "es": "Fallo sensor cargador",
+          "en": "Magazine sensor fault"
+        }
+      },
+      {
+        "v": 80,
+        "k": "comm_error",
+        "label": {
+          "es": "Error de comunicación",
+          "en": "Communication error"
+        }
+      },
+      {
+        "v": 255,
+        "k": "factory_reset",
+        "label": {
+          "es": "Reset de fábrica",
+          "en": "Factory reset"
+        }
+      }
+    ],
+    "platform": [
+      {
+        "v": 0,
+        "k": "none",
+        "label": {
+          "es": "—",
+          "en": "—"
+        }
+      },
+      {
+        "v": 1,
+        "k": "ICS"
+      },
+      {
+        "v": 2,
+        "k": "ICS CXP MARS"
+      },
+      {
+        "v": 3,
+        "k": "SCAR-L"
+      },
+      {
+        "v": 4,
+        "k": "SCAR-H"
+      },
+      {
+        "v": 5,
+        "k": "SR25"
+      },
+      {
+        "v": 6,
+        "k": "M4"
+      },
+      {
+        "v": 7,
+        "k": "F2000"
+      },
+      {
+        "v": 8,
+        "k": "P90"
+      },
+      {
+        "v": 9,
+        "k": "SQB Speedsoft"
+      },
+      {
+        "v": 10,
+        "k": "AK"
+      },
+      {
+        "v": 11,
+        "k": "G36"
+      },
+      {
+        "v": 12,
+        "k": "MP5"
+      },
+      {
+        "v": 13,
+        "k": "other",
+        "label": {
+          "es": "Otra",
+          "en": "Other"
+        }
+      }
+    ],
+    "engine": [
+      {
+        "v": 0,
+        "k": "none",
+        "label": {
+          "es": "—",
+          "en": "—"
+        }
+      },
+      {
+        "v": 1,
+        "k": "BLACKDRAFT PHOENIX"
+      },
+      {
+        "v": 2,
+        "k": "BLACKDRAFT PHOENIX 2026"
+      },
+      {
+        "v": 3,
+        "k": "GATE PULSAR S"
+      },
+      {
+        "v": 4,
+        "k": "GATE PULSAR H"
+      },
+      {
+        "v": 5,
+        "k": "GATE PULSAR D"
+      },
+      {
+        "v": 6,
+        "k": "GATE PULSAR D2"
+      },
+      {
+        "v": 7,
+        "k": "POLARSTAR F1"
+      },
+      {
+        "v": 8,
+        "k": "POLARSTAR F2"
+      },
+      {
+        "v": 9,
+        "k": "POLARSTAR F2 DA"
+      },
+      {
+        "v": 10,
+        "k": "POLARSTAR F2 MAXX DA"
+      },
+      {
+        "v": 11,
+        "k": "POLARSTAR JACK"
+      },
+      {
+        "v": 12,
+        "k": "POLARSTAR JACK DA"
+      },
+      {
+        "v": 13,
+        "k": "POLARSTAR KYTHERA"
+      },
+      {
+        "v": 14,
+        "k": "POLARSTAR KYTHERA DA"
+      },
+      {
+        "v": 15,
+        "k": "GENESIS V2"
+      },
+      {
+        "v": 16,
+        "k": "GENESIS SAMURAI"
+      },
+      {
+        "v": 17,
+        "k": "REDLINE N7 G1"
+      },
+      {
+        "v": 18,
+        "k": "REDLINE N7 G2"
+      },
+      {
+        "v": 19,
+        "k": "WOLVERINE INFERNO XTS"
+      },
+      {
+        "v": 20,
+        "k": "WOLVERINE INFERNO 2"
+      },
+      {
+        "v": 21,
+        "k": "WOLVERINE MTW"
+      },
+      {
+        "v": 22,
+        "k": "WOLVERINE REAPER M"
+      },
+      {
+        "v": 23,
+        "k": "WOLVERINE REAPER 2"
+      },
+      {
+        "v": 24,
+        "k": "SPARKLABS WOLF"
+      },
+      {
+        "v": 25,
+        "k": "other",
+        "label": {
+          "es": "Otro",
+          "en": "Other"
+        }
+      }
+    ]
+  },
+  "groups": [
+    {
+      "key": "fire",
+      "label": {
+        "es": "Disparo",
+        "en": "Fire"
+      },
+      "icon": "scope"
+    },
+    {
+      "key": "dwell",
+      "label": {
+        "es": "Dwell",
+        "en": "Dwell"
+      },
+      "icon": "timer"
+    },
+    {
+      "key": "trigger",
+      "label": {
+        "es": "Gatillo",
+        "en": "Trigger"
+      },
+      "icon": "hand.point.up"
+    },
+    {
+      "key": "accessories",
+      "label": {
+        "es": "Accesorios",
+        "en": "Accessories"
+      },
+      "icon": "lightbulb"
+    },
+    {
+      "key": "battery",
+      "label": {
+        "es": "Batería",
+        "en": "Battery"
+      },
+      "icon": "battery.75"
+    },
+    {
+      "key": "connectivity",
+      "label": {
+        "es": "Conectividad",
+        "en": "Connectivity"
+      },
+      "icon": "antenna.radiowaves.left.and.right"
+    },
+    {
+      "key": "replica",
+      "label": {
+        "es": "Réplica",
+        "en": "Replica"
+      },
+      "icon": "wrench.and.screwdriver"
+    }
+  ],
+  "settings": [
+    {
+      "key": "fireMode",
+      "group": "fire",
+      "type": "enum",
+      "label": {
+        "es": "Modo (selector suelto)",
+        "en": "Mode (selector released)"
+      },
+      "status": "fmP",
+      "cmd": {
+        "cmd": "setFireMode",
+        "args": {
+          "mode": "$value"
+        }
+      },
+      "enum": "fireMode",
+      "scope": "profile"
+    },
+    {
+      "key": "fireModeSel",
+      "group": "fire",
+      "type": "enum",
+      "label": {
+        "es": "Modo (selector accionado)",
+        "en": "Mode (selector actuated)"
+      },
+      "status": "fmS",
+      "cmd": {
+        "cmd": "setFireMode",
+        "args": {
+          "mode": "$value",
+          "sel": 1
+        }
+      },
+      "enum": "fireMode",
+      "scope": "profile"
+    },
+    {
+      "key": "burstCount",
+      "group": "fire",
+      "type": "int",
+      "label": {
+        "es": "Disparos por ráfaga",
+        "en": "Burst count"
+      },
+      "status": "burst",
+      "cmd": {
+        "cmd": "setBurstCount",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 2,
+      "max": 10,
+      "scope": "profile"
+    },
+    {
+      "key": "rof",
+      "group": "fire",
+      "type": "int",
+      "label": {
+        "es": "Cadencia máx. (0 = ilimitada)",
+        "en": "Max ROF (0 = unlimited)"
+      },
+      "status": "rof",
+      "cmd": {
+        "cmd": "setROF",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 60,
+      "max": 3780,
+      "unit": "RPM",
+      "scope": "profile",
+      "allowZero": true
+    },
+    {
+      "key": "dwellPreset",
+      "group": "dwell",
+      "type": "enum",
+      "label": {
+        "es": "Preset de dwell",
+        "en": "Dwell preset"
+      },
+      "status": "dwell",
+      "cmd": {
+        "cmd": "setDwellPreset",
+        "args": {
+          "preset": "$value"
+        }
+      },
+      "enum": "dwellPreset",
+      "scope": "profile"
+    },
+    {
+      "key": "sol1On",
+      "group": "dwell",
+      "type": "int",
+      "label": {
+        "es": "SOL1 ON (dwell)",
+        "en": "SOL1 ON (dwell)"
+      },
+      "status": "s1on",
+      "cmd": {
+        "cmd": "setSol1On",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 10,
+      "max": 500,
+      "scale": 0.1,
+      "unit": "ms",
+      "scope": "profile"
+    },
+    {
+      "key": "sol1Off",
+      "group": "dwell",
+      "type": "int",
+      "label": {
+        "es": "SOL1 OFF",
+        "en": "SOL1 OFF"
+      },
+      "status": "s1off",
+      "cmd": {
+        "cmd": "setSol1Off",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 10,
+      "max": 500,
+      "scale": 0.1,
+      "unit": "ms",
+      "scope": "profile"
+    },
+    {
+      "key": "sol2On",
+      "group": "dwell",
+      "type": "int",
+      "label": {
+        "es": "SOL2 ON",
+        "en": "SOL2 ON"
+      },
+      "status": "s2on",
+      "cmd": {
+        "cmd": "setSol2On",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 500,
+      "scale": 0.1,
+      "unit": "ms",
+      "scope": "profile"
+    },
+    {
+      "key": "sol2Off",
+      "group": "dwell",
+      "type": "int",
+      "label": {
+        "es": "SOL2 OFF",
+        "en": "SOL2 OFF"
+      },
+      "status": "s2off",
+      "cmd": {
+        "cmd": "setSol2Off",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 500,
+      "scale": 0.1,
+      "unit": "ms",
+      "scope": "profile"
+    },
+    {
+      "key": "debounce",
+      "group": "trigger",
+      "type": "int",
+      "label": {
+        "es": "Debounce",
+        "en": "Debounce"
+      },
+      "status": "deb",
+      "cmd": {
+        "cmd": "setDebounce",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 5,
+      "max": 50,
+      "unit": "ms",
+      "scope": "profile"
+    },
+    {
+      "key": "sensitivity",
+      "group": "trigger",
+      "type": "int",
+      "label": {
+        "es": "Sensibilidad",
+        "en": "Sensitivity"
+      },
+      "status": "sens",
+      "cmd": {
+        "cmd": "setSensitivity",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 1,
+      "max": 10,
+      "scope": "profile"
+    },
+    {
+      "key": "ramping",
+      "group": "trigger",
+      "type": "int",
+      "label": {
+        "es": "Ramping",
+        "en": "Ramping"
+      },
+      "status": "ramp",
+      "cmd": {
+        "cmd": "setRamping",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 10,
+      "scope": "profile"
+    },
+    {
+      "key": "hairTrigger",
+      "group": "trigger",
+      "type": "int",
+      "label": {
+        "es": "Hair trigger",
+        "en": "Hair trigger"
+      },
+      "status": "hair",
+      "cmd": {
+        "cmd": "setHairTrigger",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 1,
+      "max": 20,
+      "unit": "ms",
+      "scope": "profile"
+    },
+    {
+      "key": "preCockMode",
+      "group": "trigger",
+      "type": "enum",
+      "label": {
+        "es": "Pre-cock",
+        "en": "Pre-cock"
+      },
+      "status": "preM",
+      "cmd": {
+        "cmd": "setPreCock",
+        "args": {
+          "mode": "$value",
+          "time": "$status.preT"
+        }
+      },
+      "enum": "preCockMode",
+      "scope": "profile"
+    },
+    {
+      "key": "preCockTime",
+      "group": "trigger",
+      "type": "int",
+      "label": {
+        "es": "Tiempo pre-cock",
+        "en": "Pre-cock time"
+      },
+      "status": "preT",
+      "cmd": {
+        "cmd": "setPreCock",
+        "args": {
+          "mode": "$status.preM",
+          "time": "$value"
+        }
+      },
+      "min": 10,
+      "max": 200,
+      "scope": "profile"
+    },
+    {
+      "key": "tracerShots",
+      "group": "accessories",
+      "type": "int",
+      "label": {
+        "es": "Tracer cada N disparos",
+        "en": "Tracer every N shots"
+      },
+      "status": "tracer",
+      "cmd": {
+        "cmd": "setTracerShots",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 10,
+      "scope": "global"
+    },
+    {
+      "key": "simMagCap",
+      "group": "accessories",
+      "type": "int",
+      "label": {
+        "es": "Capacidad sim magazine",
+        "en": "Sim magazine capacity"
+      },
+      "status": "simCap",
+      "cmd": {
+        "cmd": "setSimMag",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 200,
+      "scope": "global"
+    },
+    {
+      "key": "magSensor",
+      "group": "accessories",
+      "type": "bool",
+      "label": {
+        "es": "Sensor de cargador",
+        "en": "Magazine sensor"
+      },
+      "status": "magEn",
+      "cmd": {
+        "cmd": "setMagSensor",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "scope": "global"
+    },
+    {
+      "key": "ledBrightness",
+      "group": "accessories",
+      "type": "int",
+      "label": {
+        "es": "Brillo LED",
+        "en": "LED brightness"
+      },
+      "status": "led",
+      "cmd": {
+        "cmd": "setLedBrightness",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 255,
+      "scope": "global"
+    },
+    {
+      "key": "lowBatV",
+      "group": "battery",
+      "type": "int",
+      "label": {
+        "es": "Umbral batería baja",
+        "en": "Low battery threshold"
+      },
+      "status": "lowV",
+      "cmd": {
+        "cmd": "setBatteryThresholds",
+        "args": {
+          "low": "$value",
+          "critical": "$status.critV"
+        }
+      },
+      "min": 30,
+      "max": 130,
+      "scale": 0.1,
+      "unit": "V",
+      "scope": "global"
+    },
+    {
+      "key": "critBatV",
+      "group": "battery",
+      "type": "int",
+      "label": {
+        "es": "Umbral batería crítica",
+        "en": "Critical battery threshold"
+      },
+      "status": "critV",
+      "cmd": {
+        "cmd": "setBatteryThresholds",
+        "args": {
+          "low": "$status.lowV",
+          "critical": "$value"
+        }
+      },
+      "min": 30,
+      "max": 130,
+      "scale": 0.1,
+      "unit": "V",
+      "scope": "global"
+    },
+    {
+      "key": "wifiIdle",
+      "group": "connectivity",
+      "type": "int",
+      "label": {
+        "es": "Apagar WiFi tras (0 = nunca)",
+        "en": "WiFi off after (0 = never)"
+      },
+      "status": "wifiIdle",
+      "cmd": {
+        "cmd": "setWifiIdle",
+        "args": {
+          "value": "$value"
+        }
+      },
+      "min": 0,
+      "max": 60,
+      "unit": "min",
+      "scope": "global"
+    },
+    {
+      "key": "bleMode",
+      "group": "connectivity",
+      "type": "enum",
+      "label": {
+        "es": "Bluetooth",
+        "en": "Bluetooth"
+      },
+      "status": "ble",
+      "cmd": {
+        "cmd": "setBleMode",
+        "args": {
+          "mode": "$value"
+        }
+      },
+      "enum": "bleMode",
+      "scope": "global"
+    },
+    {
+      "key": "bleProfile",
+      "group": "connectivity",
+      "type": "enum",
+      "label": {
+        "es": "Eventos BLE",
+        "en": "BLE events"
+      },
+      "status": "bleP",
+      "cmd": {
+        "cmd": "setBleProfile",
+        "args": {
+          "profile": "$value"
+        }
+      },
+      "enum": "bleProfile",
+      "scope": "global"
+    },
+    {
+      "key": "platform",
+      "group": "replica",
+      "type": "enum",
+      "label": {
+        "es": "Plataforma",
+        "en": "Platform"
+      },
+      "status": "plat",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "platform": "$value"
+        }
+      },
+      "enum": "platform",
+      "scope": "global"
+    },
+    {
+      "key": "engine",
+      "group": "replica",
+      "type": "enum",
+      "label": {
+        "es": "Engine",
+        "en": "Engine"
+      },
+      "status": "eng",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "engine": "$value"
+        }
+      },
+      "enum": "engine",
+      "scope": "global"
+    },
+    {
+      "key": "solenoids",
+      "group": "replica",
+      "type": "int",
+      "label": {
+        "es": "Solenoides",
+        "en": "Solenoids"
+      },
+      "status": "sol",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "solenoids": "$value"
+        }
+      },
+      "min": 1,
+      "max": 2,
+      "scope": "global"
+    },
+    {
+      "key": "hasMagButton",
+      "group": "replica",
+      "type": "bool",
+      "label": {
+        "es": "Botón sim magazine",
+        "en": "Sim magazine button"
+      },
+      "status": "magBtn",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "hasMagButton": "$value"
+        }
+      },
+      "scope": "global"
+    },
+    {
+      "key": "hasTracer",
+      "group": "replica",
+      "type": "bool",
+      "label": {
+        "es": "Tracer",
+        "en": "Tracer"
+      },
+      "status": "tracerHw",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "hasTracer": "$value"
+        }
+      },
+      "scope": "global"
+    },
+    {
+      "key": "hasBoltCatch",
+      "group": "replica",
+      "type": "bool",
+      "label": {
+        "es": "Bolt catch",
+        "en": "Bolt catch"
+      },
+      "status": "boltHw",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "hasBoltCatch": "$value"
+        }
+      },
+      "scope": "global"
+    },
+    {
+      "key": "hasSelector",
+      "group": "replica",
+      "type": "bool",
+      "label": {
+        "es": "Sensor de selector",
+        "en": "Selector sensor"
+      },
+      "status": "selHw",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "hasSelectorSensor": "$value"
+        }
+      },
+      "scope": "global"
+    },
+    {
+      "key": "selInverted",
+      "group": "replica",
+      "type": "bool",
+      "label": {
+        "es": "Selector invertido",
+        "en": "Selector inverted"
+      },
+      "status": "selInv",
+      "cmd": {
+        "cmd": "setReplica",
+        "args": {
+          "selectorInverted": "$value"
+        }
+      },
+      "scope": "global"
+    }
+  ],
+  "actions": [
+    {
+      "key": "status",
+      "label": {
+        "es": "Refrescar estado",
+        "en": "Refresh status"
+      },
+      "cmd": {
+        "cmd": "status"
+      },
+      "readOnly": true
+    },
+    {
+      "key": "diagnose",
+      "label": {
+        "es": "Diagnóstico",
+        "en": "Diagnose"
+      },
+      "cmd": {
+        "cmd": "diagnose"
+      },
+      "readOnly": true
+    },
+    {
+      "key": "setProfile",
+      "label": {
+        "es": "Cambiar perfil",
+        "en": "Switch profile"
+      },
+      "cmd": {
+        "cmd": "setProfile",
+        "args": {
+          "profile": "$value"
+        }
+      },
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "min": 0,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "key": "dwellUp",
+      "label": {
+        "es": "Dwell +0,1 ms",
+        "en": "Dwell +0.1 ms"
+      },
+      "cmd": {
+        "cmd": "dwellStep",
+        "args": {
+          "delta": 1
+        }
+      }
+    },
+    {
+      "key": "dwellDown",
+      "label": {
+        "es": "Dwell −0,1 ms",
+        "en": "Dwell −0.1 ms"
+      },
+      "cmd": {
+        "cmd": "dwellStep",
+        "args": {
+          "delta": -1
+        }
+      }
+    },
+    {
+      "key": "fireShot",
+      "label": {
+        "es": "Disparo real",
+        "en": "Live shot"
+      },
+      "cmd": {
+        "cmd": "fire",
+        "args": {
+          "action": "shot"
+        }
+      },
+      "danger": "liveFire",
+      "confirm": true
+    },
+    {
+      "key": "testSol1",
+      "label": {
+        "es": "Test SOL1",
+        "en": "Test SOL1"
+      },
+      "cmd": {
+        "cmd": "fire",
+        "args": {
+          "action": "test1"
+        }
+      },
+      "danger": "liveFire",
+      "confirm": true
+    },
+    {
+      "key": "testSol2",
+      "label": {
+        "es": "Test SOL2",
+        "en": "Test SOL2"
+      },
+      "cmd": {
+        "cmd": "fire",
+        "args": {
+          "action": "test2"
+        }
+      },
+      "danger": "liveFire",
+      "requires": {
+        "status.sol": 2
+      },
+      "confirm": true
+    },
+    {
+      "key": "testCycle",
+      "label": {
+        "es": "Ciclo completo",
+        "en": "Full cycle"
+      },
+      "cmd": {
+        "cmd": "fire",
+        "args": {
+          "action": "cycle"
+        }
+      },
+      "danger": "liveFire",
+      "confirm": true
+    },
+    {
+      "key": "deCock",
+      "label": {
+        "es": "De-cock",
+        "en": "De-cock"
+      },
+      "cmd": {
+        "cmd": "deCock"
+      },
+      "requires": {
+        "status.sol": 2
+      },
+      "confirm": true
+    },
+    {
+      "key": "boltCatch",
+      "label": {
+        "es": "Bolt catch",
+        "en": "Bolt catch"
+      },
+      "cmd": {
+        "cmd": "boltCatch"
+      },
+      "requires": {
+        "status.boltHw": 1
+      }
+    },
+    {
+      "key": "fireTracer",
+      "label": {
+        "es": "Tracer",
+        "en": "Tracer"
+      },
+      "cmd": {
+        "cmd": "fireTracer"
+      },
+      "requires": {
+        "status.tracerHw": 1
+      }
+    },
+    {
+      "key": "wifiOn",
+      "label": {
+        "es": "Encender WiFi",
+        "en": "Turn WiFi on"
+      },
+      "cmd": {
+        "cmd": "wifi",
+        "args": {
+          "on": 1
+        }
+      }
+    },
+    {
+      "key": "wifiOff",
+      "label": {
+        "es": "Apagar WiFi",
+        "en": "Turn WiFi off"
+      },
+      "cmd": {
+        "cmd": "wifi",
+        "args": {
+          "on": 0
+        }
+      },
+      "confirm": true
+    },
+    {
+      "key": "setWifi",
+      "label": {
+        "es": "Red WiFi",
+        "en": "WiFi network"
+      },
+      "cmd": {
+        "cmd": "setWifi",
+        "args": {
+          "ssid": "$ssid",
+          "pass": "$pass"
+        }
+      },
+      "confirm": true,
+      "params": [
+        {
+          "name": "ssid",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 31
+        },
+        {
+          "name": "pass",
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 31,
+          "pattern": "^$|^.{8,31}$"
+        }
+      ]
+    },
+    {
+      "key": "disarm",
+      "label": {
+        "es": "Desarmar anulaciones",
+        "en": "Disarm overrides"
+      },
+      "cmd": {
+        "cmd": "disarm"
+      }
+    },
+    {
+      "key": "factoryReset",
+      "label": {
+        "es": "Reset de fábrica",
+        "en": "Factory reset"
+      },
+      "cmd": {
+        "cmd": "factoryReset"
+      },
+      "danger": "destructive",
+      "confirm": true
+    }
+  ]
+}

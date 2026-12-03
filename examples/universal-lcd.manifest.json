@@ -1,0 +1,295 @@
+{
+  "oph": 1,
+  "id": "open-hpa-universal-lcd",
+  "rev": 4,
+  "name": "Open-HPA Universal LCD",
+  "vendor": "Sychev-Lab",
+  "category": "remote",
+  "langs": [
+    "es",
+    "en"
+  ],
+  "transports": {
+    "ble": {
+      "service": "8e5d0001-74e5-4a1d-9c3b-7d2e1f0c5e11",
+      "command": "8e5d0003-74e5-4a1d-9c3b-7d2e1f0c5e11",
+      "response": "8e5d0004-74e5-4a1d-9c3b-7d2e1f0c5e11",
+      "mtu": 185
+    },
+    "wifi": {
+      "ssidPrefix": "~ OpenHPA-LCD",
+      "host": "192.168.2.1",
+      "mdns": "universal-lcd.local"
+    }
+  },
+  "auth": {
+    "cmd": "auth",
+    "ok": "ok",
+    "readOnly": [
+      "oph.get",
+      "oph.info"
+    ]
+  },
+  "status": {
+    "cmd": "status",
+    "reply": "status",
+    "fields": [
+      {
+        "key": "fw",
+        "type": "string",
+        "role": "firmware",
+        "label": {
+          "es": "Firmware",
+          "en": "Firmware"
+        }
+      },
+      {
+        "key": "target",
+        "type": "string",
+        "role": "target",
+        "label": {
+          "es": "Destino",
+          "en": "Target"
+        }
+      },
+      {
+        "key": "connected",
+        "type": "bool",
+        "label": {
+          "es": "Conectado",
+          "en": "Connected"
+        }
+      }
+    ]
+  },
+  "groups": [
+    {
+      "key": "display",
+      "label": {
+        "es": "Pantalla",
+        "en": "Display"
+      },
+      "icon": "sun.max"
+    },
+    {
+      "key": "led",
+      "label": {
+        "es": "LED",
+        "en": "LED"
+      },
+      "icon": "lightbulb"
+    }
+  ],
+  "settings": [
+    {
+      "key": "brightness",
+      "group": "display",
+      "type": "int",
+      "label": {
+        "es": "Brillo de pantalla",
+        "en": "Screen brightness"
+      },
+      "status": "br",
+      "cmd": {
+        "cmd": "setBrightness",
+        "args": {
+          "brightness": "$value"
+        }
+      },
+      "min": 10,
+      "max": 30,
+      "unit": "%",
+      "scope": "global"
+    },
+    {
+      "key": "led",
+      "group": "led",
+      "type": "bool",
+      "label": {
+        "es": "LED RGB",
+        "en": "RGB LED"
+      },
+      "status": "led",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "on": "$value"
+        }
+      },
+      "scope": "global"
+    },
+    {
+      "key": "ledBrightness",
+      "group": "led",
+      "type": "int",
+      "label": {
+        "es": "Brillo del LED",
+        "en": "LED brightness"
+      },
+      "status": "ledBr",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "brightness": "$value"
+        }
+      },
+      "min": 1,
+      "max": 30,
+      "unit": "%",
+      "scope": "global"
+    },
+    {
+      "key": "ledEffect",
+      "group": "led",
+      "type": "int",
+      "label": {
+        "es": "Efecto LED",
+        "en": "LED effect"
+      },
+      "status": "ledFx",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "effect": "$value"
+        }
+      },
+      "min": 0,
+      "max": 3,
+      "scope": "global"
+    },
+    {
+      "key": "ledSpeed",
+      "group": "led",
+      "type": "int",
+      "label": {
+        "es": "Velocidad del efecto",
+        "en": "Effect speed"
+      },
+      "status": "ledSpd",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "speed": "$value"
+        }
+      },
+      "min": 0,
+      "max": 100,
+      "unit": "%",
+      "scope": "global"
+    },
+    {
+      "key": "ledR",
+      "group": "led",
+      "type": "int",
+      "label": {
+        "es": "Rojo",
+        "en": "Red"
+      },
+      "status": "ledR",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "r": "$value"
+        }
+      },
+      "min": 0,
+      "max": 255,
+      "scope": "global"
+    },
+    {
+      "key": "ledG",
+      "group": "led",
+      "type": "int",
+      "label": {
+        "es": "Verde",
+        "en": "Green"
+      },
+      "status": "ledG",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "g": "$value"
+        }
+      },
+      "min": 0,
+      "max": 255,
+      "scope": "global"
+    },
+    {
+      "key": "ledB",
+      "group": "led",
+      "type": "int",
+      "label": {
+        "es": "Azul",
+        "en": "Blue"
+      },
+      "status": "ledB",
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "b": "$value"
+        }
+      },
+      "min": 0,
+      "max": 255,
+      "scope": "global"
+    }
+  ],
+  "actions": [
+    {
+      "key": "refresh",
+      "label": {
+        "es": "Releer estado",
+        "en": "Re-read status"
+      },
+      "cmd": {
+        "cmd": "status"
+      }
+    },
+    {
+      "key": "scan",
+      "label": {
+        "es": "Buscar dispositivos",
+        "en": "Scan devices"
+      },
+      "cmd": {
+        "cmd": "scan"
+      }
+    },
+    {
+      "key": "connect",
+      "label": {
+        "es": "Conectar",
+        "en": "Connect"
+      },
+      "cmd": {
+        "cmd": "connect"
+      }
+    },
+    {
+      "key": "disconnect",
+      "label": {
+        "es": "Desconectar",
+        "en": "Disconnect"
+      },
+      "cmd": {
+        "cmd": "disconnect"
+      }
+    },
+    {
+      "key": "locate",
+      "label": {
+        "es": "Localizar mando",
+        "en": "Locate remote"
+      },
+      "cmd": {
+        "cmd": "led",
+        "args": {
+          "effect": 3,
+          "speed": 100,
+          "on": 1
+        }
+      }
+    }
+  ]
+}

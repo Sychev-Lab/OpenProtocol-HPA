@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Si usas OpenProtocol-HPA en trabajo citable, cítalo con esta ficha."
+title: "OpenProtocol-HPA: un protocolo abierto de autodescripción para equipos HPA"
+type: software
+authors:
+  - given-names: Anton
+    family-names: Sychev
+    email: "anton@sychev.xyz"
+    url: "https://sychev.xyz/lab"
+    corresponding-author: true
+repository-code: "https://github.com/Sychev-Lab/OpenProtocol-HPA"
+url: "https://open-hpa.com"
+abstract: >-
+  OpenProtocol-HPA (OPH) es un protocolo ligero y abierto para que un equipo HPA
+  (FCU, cámara térmica, mando) se describa a sí mismo mediante un manifest JSON
+  servido por WiFi y Bluetooth. HPA Commander (iOS, Android, Apple Watch) y el
+  Universal LCD construyen el menú de ajustes a partir de ese manifest, sin
+  conocer el equipo de antemano. El repositorio contiene la especificación, el
+  JSON Schema, el validador, el linter, el builder web, los perfiles de equipos
+  de ejemplo y las pruebas de conformidad.
+keywords:
+  - "HPA"
+  - "protocolo abierto"
+  - "manifest"
+  - "ESP32"
+  - "Bluetooth Low Energy"
+  - "configuración dinámica"
+license: MPL-2.0
+version: v0.1
+date-released: "2026-10-16"
